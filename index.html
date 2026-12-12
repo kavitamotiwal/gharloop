@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GharLoop — your home's memory</title>
+<meta name="description" content="GharLoop remembers what your home needs and when, so the next service doesn't slip. No bookings, no calls — just a plan you control." />
+<style>
+  :root{
+    --ink:#0b1220; --muted:#5b6779; --line:#e6eaf0; --bg:#f6f8fb; --card:#ffffff;
+    --teal:#0f766e; --teal-2:#14b8a6; --mint:#d9fbf4; --amber:#b45309; --amber-bg:#fff4dd;
+    --rose:#be123c; --rose-bg:#ffe4ea; --blue:#1d4ed8; --blue-bg:#e8efff;
+    --shadow:0 10px 30px rgba(15,23,42,.08); --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:
+      radial-gradient(1200px 500px at 10% -10%, #e6fffb 0%, transparent 55%),
+      radial-gradient(900px 400px at 100% 0%, #eef2ff 0%, transparent 50%),
+      var(--bg);
+    min-height:100vh; line-height:1.5;
+  }
+  a{color:var(--teal)}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px 18px 80px}
+  header.top{display:flex;align-items:center;gap:12px;padding:6px 0 18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:20px}
+  .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--teal-2));display:grid;place-items:center;color:#fff;font-size:19px;box-shadow:0 8px 20px rgba(15,118,110,.28)}
+  .tag{color:var(--muted);font-size:13px;margin-left:auto;text-align:right;max-width:280px}
+  .tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin:8px 0 22px;box-shadow:0 4px 16px rgba(15,23,42,.04);overflow:auto}
+  .tabs button{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:10px;font-weight:650;white-space:nowrap}
+  .tabs button.active{background:var(--ink);color:#fff}
+  h1{font-size:clamp(26px,4vw,40px);line-height:1.08;letter-spacing:-.03em;margin:0 0 8px}
+  h2{font-size:20px;letter-spacing:-.02em;margin:0 0 12px}
+  h3{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .tiny{font-size:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .grid{display:grid;gap:14px}
+  .cols{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+  .hero{display:grid;grid-template-columns:1.35fr .9fr;gap:16px;margin-bottom:18px}
+  @media (max-width:760px){.hero{grid-template-columns:1fr}.tag{display:none}}
+  .hero-main{background:linear-gradient(150deg,#0b3b38,#0f766e 55%,#14b8a6);color:#fff;border-radius:22px;padding:24px;box-shadow:0 18px 40px rgba(15,118,110,.24);position:relative;overflow:hidden}
+  .hero-main:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.12)}
+  .hero-main .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;opacity:.8;font-weight:700}
+  .hero-main h1{color:#fff;margin-top:6px}
+  .hero-main p{color:rgba(255,255,255,.86);max-width:46ch}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{border:1px solid transparent;border-radius:12px;padding:11px 15px;font-weight:700;background:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  .btn.smallbtn{padding:8px 12px;font-size:13px;border-radius:10px}
+  .btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn.teal{background:var(--teal)}
+  .btn.white{background:#fff;color:var(--teal)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .score{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--shadow)}
+  .ring{--p:50;--c:var(--teal);width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%), #e9eef5 0);position:relative;margin:6px 0 10px}
+  .ring:before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+  .ring b{position:relative;font-size:30px;letter-spacing:-.03em}
+  .ring span{position:relative;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:750;border:1px solid transparent;white-space:nowrap}
+  .pill.overdue{background:var(--rose-bg);color:var(--rose)}
+  .pill.due{background:var(--amber-bg);color:var(--amber)}
+  .pill.soon{background:var(--blue-bg);color:var(--blue)}
+  .pill.later,.pill.on{background:var(--mint);color:var(--teal)}
+  .pill.unknown{background:#eef2f7;color:var(--muted)}
+  .svc .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#f2f7f6;font-size:20px;flex:0 0 auto}
+  .svc .top .pill{margin-left:auto}
+  .meta{color:var(--muted);font-size:13px;margin:0 0 8px}
+  .bar{height:7px;border-radius:999px;background:#edf1f6;overflow:hidden;margin:6px 0 10px}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--teal-2))}
+  .svc.overdue .bar i{background:linear-gradient(90deg,#e11d48,#f97316)}
+  .svc.due .bar i{background:linear-gradient(90deg,#d97706,#f59e0b)}
+  .svc.soon .bar i{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+  .reason{font-size:13px;color:#334155;margin:0 0 12px;min-height:38px}
+  .actions{display:flex;gap:7px;flex-wrap:wrap}
+  .actions .btn{padding:7px 10px;font-size:12.5px;border-radius:9px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .actions .btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+  label.date{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
+  input[type=date],input[type=text],input[type=password],select,textarea{font:inherit;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  input[type=date]{width:auto;padding:7px 9px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:#3b4658;margin-bottom:5px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:560px){.row2{grid-template-columns:1fr}}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;color:#334155}
+  .chip:hover{border-color:var(--teal);color:var(--teal)}
+  .note{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;padding:12px;font-size:13px;color:#475569}
+  .warn{background:var(--amber-bg);border:1px solid #fde7b0;color:#7c4a03;border-radius:12px;padding:12px;font-size:13px}
+  .danger{background:var(--rose-bg);border:1px solid #ffc9d6;color:#8f1235;border-radius:12px;padding:12px;font-size:13px}
+  .timeline{display:grid;gap:10px}
+  .titem{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  @media (max-width:600px){.titem{grid-template-columns:74px 1fr}.titem .tact{grid-column:1/-1;display:flex;gap:7px}}
+  .tdate{font-weight:800;font-size:13px;color:var(--teal)}
+  .titem .muted{font-size:12.5px;margin:2px 0 0}
+  .chat-wrap{display:grid;grid-template-columns:1fr;gap:10px}
+  .chat{height:min(52vh,440px);overflow:auto;padding:6px 2px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:86%;padding:11px 13px;border-radius:14px;font-size:14px;white-space:pre-wrap;word-wrap:break-word}
+  .msg.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+  .msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+  .msg.bot .src{display:block;margin-top:8px;font-size:11px;color:var(--muted)}
+  .composer{display:flex;gap:8px;align-items:flex-end}
+  .composer textarea{resize:none;min-height:46px;max-height:120px}
+  .composer .btn{flex:0 0 auto;height:46px}
+  .modal-back{position:fixed;inset:0;background:rgba(11,18,32,.55);backdrop-filter:blur(3px);display:none;place-items:center;padding:18px;z-index:50}
+  .modal-back.open{display:grid}
+  .modal{background:#fff;border-radius:20px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+  .modal .x{float:right;border:0;background:#f1f5f9;border-radius:9px;width:34px;height:34px;font-size:18px;color:#475569}
+  .modal h2{margin:0 0 4px;padding-right:40px}
+  .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:13.5px;margin:12px 0}
+  .kv b{color:#475569;font-weight:650}
+  ul.clean{margin:6px 0 12px;padding-left:18px}
+  ul.clean li{margin:5px 0;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .foot{margin-top:26px;color:var(--muted);font-size:12px;text-align:center;line-height:1.7}
+  .stat{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 2px}
+  .stat div{font-size:12px;color:rgba(255,255,255,.8)}
+  .stat b{display:block;font-size:20px;color:#fff;letter-spacing:-.02em}
+  .hide{display:none!important}
+  .spinner{width:14px;height:14px;border:2px solid #cbd5e1;border-top-color:var(--teal);border-radius:50%;display:inline-block;animation:spin .8s linear infinite;vertical-align:-2px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark">⌂</span> GharLoop</div>
+    <div class="tag">Your home's memory, so the next service doesn't slip.</div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button data-tab="today" class="active">Today</button>
+    <button data-tab="plan">Plan</button>
+    <button data-tab="assistant">Assistant</button>
+    <button data-tab="home">My home</button>
+  </nav>
+
+  <main id="app" aria-live="polite"></main>
+
+  <div class="foot">
+    GharLoop is a planning tool. It does not book services, contact Urban Company or professionals,
+    or act on your account. Everything stays in this browser unless you export it.
+  </div>
+</div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   DATA
+   ============================================================ */
+const STORAGE = "gharloop.v1";
+
+const SERVICES = [
+  { id:"ac", name:"AC service", icon:"❄️", interval:6, importance:5, seasonal:[3,4,5], season:"before summer", category:"Cooling" },
+  { id:"deepclean", name:"Deep home cleaning", icon:"🧽", interval:6, importance:4, seasonal:[9,10,11], season:"before the festive season", category:"Cleaning" },
+  { id:"regularclean", name:"Regular cleaning", icon:"🧹", interval:1, importance:3, seasonal:[], season:"", category:"Cleaning" },
+  { id:"purifier", name:"Water purifier service", icon:"💧", interval:6, importance:5, seasonal:[], season:"", category:"Water" },
+  { id:"geyser", name:"Geyser service", icon:"🔥", interval:12, importance:4, seasonal:[10,11], season:"before winter", category:"Heating" },
+  { id:"chimney", name:"Chimney cleaning", icon:"🍳", interval:6, importance:3, seasonal:[9,10], season:"before festive cooking", category:"Kitchen" },
+  { id:"sofa", name:"Sofa & carpet cleaning", icon:"🛋️", interval:12, importance:2, seasonal:[9,10,11], season:"before the festive season", category:"Cleaning" },
+  { id:"pest", name:"Pest control", icon:"🐜", interval:6, importance:4, seasonal:[5,6,7], season:"before monsoon", category:"Home" },
+  { id:"washing", name:"Washing machine service", icon:"🧺", interval:12, importance:3, seasonal:[], season:"", category:"Appliance" },
+  { id:"fridge", name:"Refrigerator service", icon:"🧊", interval:12, importance:3, seasonal:[3,4], season:"before summer", category:"Appliance" }
+];
+
+const CORE = ["ac","deepclean","purifier","geyser","chimney","pest","washing","fridge"];
+
+const KB = {
+  ac:{
+    why:"ACs collect dust, pollen and moisture. A service restores cooling, improves air quality and prevents a costly compressor problem.",
+    checklist:["Ask for filter, coil and drain-tray cleaning","Get gas pressure checked — not automatically refilled","Ask them to show the dirty water drained from the unit"],
+    questions:["Is the cooling loss from a dirty filter or low gas?","What is included, and what is charged extra?","Can you check the outdoor unit mounting and drainage?"],
+    ready:["Make and model","Number of indoor units","Approximate age"],
+    duration:"45–90 min per unit",
+    tip:"Run the AC on fan mode for 10 minutes after service to dry the coil."
+  },
+  deepclean:{
+    why:"Deep cleaning reaches grout, vents, behind furniture and built-up grease that regular cleaning leaves behind. It is worth doing before festivals and after monsoon.",
+    checklist:["Confirm room-by-room scope in writing","Ask for kitchen chimney and bathroom grout included","Check that they use separate cloths for kitchen and bathroom"],
+    questions:["Which rooms and surfaces are included?","Is post-cleaning waste removal included?","How long will the team take?"],
+    ready:["Number of rooms","Any fragile or antique items","Parking and lift access"],
+    duration:"3–6 hours for a 2BHK",
+    tip:"Move small valuables and loose wires before the team arrives."
+  },
+  regularclean:{
+    why:"A steady cleaning rhythm keeps dust and clutter from building into a bigger deep-clean job.",
+    checklist:["Agree the rooms and tasks upfront","Keep a fixed day and time","Ask for the same person where possible"],
+    questions:["What is covered in the regular visit?","Can the same professional come each time?","What happens on a holiday?"],
+    ready:["Preferred days and time","Cleaning supplies you already have"],
+    duration:"1–3 hours",
+    tip:"A short written checklist on the fridge avoids repeated instructions."
+  },
+  purifier:{
+    why:"Filters and membranes degrade silently. Servicing keeps water safe and protects the purifier's life.",
+    checklist:["Ask which filters are being replaced","Check the TDS before and after","Get the membrane age confirmed"],
+    questions:["Which filter stage is due now?","Is the membrane still within its life?","What is the cost of the next filter change?"],
+    ready:["Brand and model","Installation date","TDS reading if you have a meter"],
+    duration:"30–60 min",
+    tip:"Hard water shortens filter life — service closer to every 4–5 months."
+  },
+  geyser:{
+    why:"Scale and sediment build up in the tank, reducing efficiency and increasing the chance of a heating-element failure.",
+    checklist:["Ask for tank flush and scale removal","Check the thermostat and safety valve","Confirm the earthing and wiring are safe"],
+    questions:["Is the tank flushed as part of the service?","Is the heating element healthy?","How old is the unit?"],
+    ready:["Brand, model and capacity","Approximate age","Any leakage or noise you have noticed"],
+    duration:"45–75 min",
+    tip:"Service before winter, not after the first cold shower."
+  },
+  chimney:{
+    why:"Kitchen grease builds up in the baffle filter and duct. Cleaning restores suction and reduces fire risk.",
+    checklist:["Ask for baffle filter and oil-collector cleaning","Check suction after cleaning","Confirm the duct is not blocked"],
+    questions:["Is the duct cleaning included?","Is the motor checked?","How often should this be repeated for daily cooking?"],
+    ready:["Brand and model","Type of chimney (ductless or ducted)","How often you cook"],
+    duration:"45–90 min",
+    tip:"Daily Indian cooking usually means cleaning every 4–6 months, not yearly."
+  },
+  sofa:{
+    why:"Fabric holds dust, sweat and pet dander. Professional extraction cleaning lifts what vacuuming cannot.",
+    checklist:["Confirm the fabric type and cleaning method","Ask for a small patch test first","Check drying time before you plan the day"],
+    questions:["Is this dry cleaning or water extraction?","How long until the sofa is dry?","Is the cleaning agent safe for pets and children?"],
+    ready:["Fabric type if known","Number of seats","Pet or child exposure"],
+    duration:"1–2 hours",
+    tip:"Keep the room ventilated and avoid using the sofa for 4–6 hours."
+  },
+  pest:{
+    why:"Pre-monsoon is when standing water and humidity let pests multiply. Early treatment is cheaper than an infestation.",
+    checklist:["Ask which pests are covered","Confirm the chemical is safe for pets and children","Ask about a follow-up visit"],
+    questions:["What is the treatment for?","How long should we stay out of the room?","Is a follow-up included if pests return?"],
+    ready:["Pest you have seen","Pets or children in the home","Areas of concern (kitchen, drains, balcony)"],
+    duration:"45–90 min",
+    tip:"Clear kitchen counters and floor clutter before the visit."
+  },
+  washing:{
+    why:"Detergent residue, lint and hard water scale build up in the drum and pipes, causing smells and drainage problems.",
+    checklist:["Ask for drum and filter cleaning","Check the inlet and drain pipes","Confirm the machine is level and stable"],
+    questions:["Is the drum descaled as part of the service?","Is the drain filter cleaned?","Is there a leak risk I should watch?"],
+    ready:["Brand, model and capacity","Front-load or top-load","Any noise, smell or drainage issue"],
+    duration:"45–75 min",
+    tip:"Run a hot-water rinse cycle monthly to slow residue build-up."
+  },
+  fridge:{
+    why:"Condenser coils and door seals degrade with dust and heat. Servicing protects cooling and electricity use.",
+    checklist:["Ask for condenser coil cleaning","Check the door seal","Confirm the thermostat and drainage are working"],
+    questions:["Are the coils cleaned as part of the service?","Is the door seal still effective?","Is the cooling gas level healthy?"],
+    ready:["Brand, model and capacity","Approximate age","Any cooling or noise issue"],
+    duration:"45–75 min",
+    tip:"Keep 5–10 cm clear behind the fridge for airflow."
+  }
+};
+
+const CITIES = ["Bengaluru","Mumbai","Delhi NCR","Pune","Hyderabad","Chennai","Kolkata","Ahmedabad","Jaipur","Lucknow","Chandigarh","Indore","Other"];
+const HOME_TYPES = ["1BHK","2BHK","3BHK","4BHK+"];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+function freshState(){
+  return { profile:null, services:{}, settings:{ apiKey:"" }, chat:[] };
+}
+let state = freshState();
+let activeTab = "today";
+let onboardingStep = 0;
+let draft = null;
+let busy = false;
+let lastSource = "";
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE);
+    if(!raw) return;
+    const parsed = JSON.parse(raw);
+    if(parsed && typeof parsed === "object"){
+      state = Object.assign(freshState(), parsed);
+      state.services = parsed.services || {};
+      state.settings = Object.assign({ apiKey:"" }, parsed.settings || {});
+      state.chat = Array.isArray(parsed.chat) ? parsed.chat : [];
+    }
+  }catch(e){ /* storage may be blocked in an iframe; keep in-memory */ }
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE, JSON.stringify(state)); }catch(e){}
+}
+
+/* ============================================================
+   DATE + STATUS
+   ============================================================ */
+function iso(d){
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+function parseISO(s){
+  if(!s) return null;
+  const [y,m,d] = s.split("-").map(Number);
+  return new Date(y, (m||1)-1, d||1);
+}
+function addMonths(date, months){
+  const d = new Date(date.getTime());
+  const targetMonth = d.getMonth() + months;
+  const day = d.getDate();
+  d.setDate(1); d.setMonth(targetMonth);
+  const lastDay = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  d.setDate(Math.min(day, lastDay));
+  return d;
+}
+function daysUntil(date){
+  const a = new Date(); a.setHours(0,0,0,0);
+  const b = new Date(date.getTime()); b.setHours(0,0,0,0);
+  return Math.round((b-a)/86400000);
+}
+function fmtDate(date){
+  if(!date) return "—";
+  return date.toLocaleDateString("en-IN",{ day:"numeric", month:"short", year:"numeric" });
+}
+function fmtShort(date){
+  if(!date) return "—";
+  return date.toLocaleDateString("en-IN",{ day:"numeric", month:"short" });
+}
+function monthsAgoISO(n){
+  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth()-n);
+  const last = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+  d.setDate(Math.min(new Date().getDate(), last));
+  return iso(d);
+}
+function statusOf(svc){
+  const e = state.services[svc.id];
+  if(!e || !e.lastDone){
+    return { key:"unknown", label:"Add last date", days:null, due:null, urgency:42,
+      reason:"Tell GharLoop when this was last done and it will work out the next window." };
+  }
+  const last = parseISO(e.lastDone);
+  const due = addMonths(last, svc.interval);
+  const days = daysUntil(due);
+  const month = new Date().getMonth()+1;
+  const nextMonth = month===12?1:month+1;
+  let boost = 0;
+  if(svc.seasonal.includes(month)) boost = 12;
+  else if(svc.seasonal.includes(nextMonth)) boost = 8;
+  let urgency, key, label;
+  if(days < 0){
+    key="overdue"; label="Overdue";
+    urgency = 92 + Math.min(8, Math.abs(days)/30);
+  }else if(days <= 30){
+    key="due"; label="Due now";
+    urgency = 80 + (30-days)/3.5;
+  }else if(days <= 90){
+    key="soon"; label="Coming up";
+    urgency = 52 + (90-days)/5.5;
+  }else{
+    key="later"; label="On track";
+    urgency = 20 + Math.max(0, 26 - days/18);
+  }
+  urgency = Math.max(0, Math.min(100, urgency + svc.importance*2 + boost));
+  const seasonNote = svc.season ? ` Best window: ${svc.season}.` : "";
+  const reason = `Last done ${fmtDate(last)} · usually every ${svc.interval} month${svc.interval>1?"s":""} · next around ${fmtDate(due)}.${seasonNote}`;
+  return { key, label, days, due, urgency, reason };
+}
+function trackedStatuses(){
+  return SERVICES.map(svc => ({ svc, st: statusOf(svc) }));
+}
+function byUrgency(list){
+  return list.slice().sort((a,b)=> b.st.urgency - a.st.urgency);
+}
+function healthScore(list){
+  const tracked = list.filter(x => state.services[x.svc.id] && state.services[x.svc.id].lastDone);
+  if(!tracked.length) return null;
+  const avg = tracked.reduce((s,x)=>s+x.st.urgency,0)/tracked.length;
+  return Math.round(100 - avg);
+}
+function healthColor(score){
+  if(score===null) return "var(--muted)";
+  if(score>=75) return "var(--teal)";
+  if(score>=50) return "#d97706";
+  return "var(--rose)";
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._timer); t._timer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+function greeting(){
+  const h = new Date().getHours();
+  if(h<12) return "Good morning";
+  if(h<17) return "Good afternoon";
+  return "Good evening";
+}
+function profileName(){
+  return state.profile && state.profile.name ? state.profile.name.split(" ")[0] : "there";
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render(){
+  $$("#tabs button").forEach(b=>b.classList.toggle("active", b.dataset.tab===activeTab));
+  const app = $("#app");
+  if(activeTab==="today") app.innerHTML = viewToday();
+  else if(activeTab==="plan") app.innerHTML = viewPlan();
+  else if(activeTab==="assistant") app.innerHTML = viewAssistant();
+  else app.innerHTML = viewHome();
+  if(activeTab==="assistant"){ renderChat(); }
+}
+
+function viewToday(){
+  if(!state.profile) return viewOnboarding();
+  const all = trackedStatuses();
+  const score = healthScore(all);
+  const trackedCount = all.filter(x=>state.services[x.svc.id] && state.services[x.svc.id].lastDone).length;
+  const sorted = byUrgency(all.filter(x=>state.services[x.svc.id] && state.services[x.svc.id].lastDone));
+  const next = sorted[0];
+  const attention = sorted.filter(x=>x.st.key!=="later").slice(0,6);
+  const showUntracked = all.filter(x=>!state.services[x.svc.id] || !state.services[x.svc.id].lastDone);
+
+  return `
+  <section class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">${greeting()}, ${esc(profileName())}</div>
+      <h1>${next && next.st.key!=="later" ? `Your next home job is <em style="font-style:normal;color:#bbf7d0">${esc(next.svc.name)}</em>.` : "Your home is in good shape."}</h1>
+      <p>${next ? esc(next.st.reason) : "Add a few last-service dates and GharLoop will build your plan."}</p>
+      <div class="stat">
+        <div><b>${trackedCount}/${SERVICES.length}</b>services tracked</div>
+        <div><b>${all.filter(x=>x.st.key==="overdue").length}</b>overdue</div>
+        <div><b>${all.filter(x=>x.st.key==="due").length}</b>due now</div>
+      </div>
+      <div class="hero-actions">
+        ${next ? `<button class="btn white" data-action="brief" data-id="${next.svc.id}">Open next job brief</button>` : ""}
+        <button class="btn ghost" data-action="tab" data-tab="plan" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)">See the full plan</button>
+      </div>
+    </div>
+    <div class="score">
+      <div class="ring" style="--p:${score===null?0:score};--c:${healthColor(score)}">
+        <b>${score===null?"—":score}</b><span>home health</span>
+      </div>
+      <div class="small muted">${score===null ? "Add your first last-service date" : score>=75 ? "Nothing urgent. Keep the rhythm." : score>=50 ? "A few jobs are lining up." : "Several jobs need attention soon."}</div>
+      <button class="btn ghost smallbtn" data-action="tab" data-tab="home" style="margin-top:12px">Update my home</button>
+    </div>
+  </section>
+
+  ${attention.length ? `
+  <section style="margin:6px 0 8px"><h2>Needs attention</h2>
+  <div class="grid cols">${attention.map(cardHTML).join("")}</div></section>` : ""}
+
+  ${showUntracked.length ? `
+  <section style="margin:24px 0 8px"><h2>Add to your home memory</h2>
+  <p class="muted small">These services are not tracked yet. Add the last date once and GharLoop handles the rest.</p>
+  <div class="grid cols">${showUntracked.slice(0,4).map(cardHTML).join("")}</div></section>` : ""}
+
+  <section class="card" style="margin-top:18px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap">
+    <div class="icon" style="background:var(--mint)">💡</div>
+    <div style="flex:1;min-width:220px">
+      <h3>Why this exists</h3>
+      <p class="small muted" style="margin:4px 0 0">Most customers don't drop a service because they are unhappy. In our survey, 10 of 11 non-returners said a local provider or another platform is their first call, and 8 had no next need on their radar. GharLoop keeps the next job in view and gives you a brief you can act on — in your own time, with whoever you choose.</p>
+    </div>
+    <button class="btn ghost smallbtn" data-action="about">How it works &amp; evidence</button>
+  </section>`;
+}
+
+function cardHTML(x){
+  const st = x.st, svc = x.svc;
+  const last = state.services[svc.id] && state.services[svc.id].lastDone;
+  const pillClass = st.key==="later" ? "later" : st.key;
+  return `<article class="card svc ${st.key}">
+    <div class="top"><span class="icon">${svc.icon}</span><span class="pill ${pillClass}">${esc(st.label)}</span></div>
+    <h3>${esc(svc.name)}</h3>
+    <p class="meta">${esc(svc.category)} · every ${svc.interval} month${svc.interval>1?"s":""}</p>
+    <div class="bar"><i style="width:${Math.round(st.urgency)}%"></i></div>
+    <p class="reason">${esc(st.reason)}</p>
+    <div class="actions">
+      <button class="btn primary" data-action="brief" data-id="${svc.id}">Brief</button>
+      <button class="btn" data-action="ics" data-id="${svc.id}">Remind</button>
+      <button class="btn" data-action="done" data-id="${svc.id}">Mark done</button>
+    </div>
+    <label class="date">Last done <input type="date" max="${iso(new Date())}" value="${last||""}" data-action="lastdone" data-id="${svc.id}" /></label>
+  </article>`;
+}
+
+function viewPlan(){
+  if(!state.profile) return viewOnboarding();
+  const all = trackedStatuses();
+  const tracked = byUrgency(all.filter(x=>state.services[x.svc.id] && state.services[x.svc.id].lastDone));
+  const untracked = all.filter(x=>!state.services[x.svc.id] || !state.services[x.svc.id].lastDone);
+  const groups = [
+    ["Overdue", tracked.filter(x=>x.st.key==="overdue")],
+    ["Due now", tracked.filter(x=>x.st.key==="due")],
+    ["Coming up (90 days)", tracked.filter(x=>x.st.key==="soon")],
+    ["On track", tracked.filter(x=>x.st.key==="later")]
+  ];
+  return `
+  <h1 style="margin-bottom:4px">Your plan</h1>
+  <p class="muted" style="max-width:62ch">A rolling view of what's due, why it matters, and the next date. Nothing here books or contacts anyone.</p>
+  ${groups.map(([label, rows])=> rows.length ? `
+    <section style="margin:18px 0"><h2>${label}</h2>
+    <div class="timeline">${rows.map(x=>`
+      <div class="titem">
+        <div class="tdate">${x.st.due?fmtShort(x.st.due):"—"}</div>
+        <div><b>${esc(x.svc.name)}</b><div class="muted">${esc(x.st.reason)}</div></div>
+        <div class="tact">
+          <button class="btn smallbtn" data-action="brief" data-id="${x.svc.id}">Brief</button>
+          <button class="btn smallbtn ghost" data-action="ics" data-id="${x.svc.id}">Remind</button>
+        </div>
+      </div>`).join("")}</div></section>` : "").join("")}
+  ${untracked.length ? `
+    <section style="margin:18px 0"><h2>Not tracked yet</h2>
+    <div class="timeline">${untracked.map(x=>`
+      <div class="titem">
+        <div class="tdate" style="color:var(--muted)">—</div>
+        <div><b>${esc(x.svc.name)}</b><div class="muted">Add the last date to place it on your plan.</div></div>
+        <div class="tact"><button class="btn smallbtn" data-action="focusService" data-id="${x.svc.id}">Add date</button></div>
+      </div>`).join("")}</div></section>` : ""}
+  <div class="note">Tip: batch nearby jobs into one week. It saves time and keeps your home on one rhythm.</div>`;
+}
+
+function viewAssistant(){
+  if(!state.profile) return viewOnboarding();
+  const due = byUrgency(trackedStatuses().filter(x=>state.services[x.svc.id] && state.services[x.svc.id].lastDone && x.st.key!=="later")).slice(0,3);
+  return `
+  <h1 style="margin-bottom:4px">Ask your home assistant</h1>
+  <p class="muted" style="max-width:62ch">Answers use your home profile and public maintenance guidance. It can plan and explain — it cannot book, message, or act on your account.</p>
+  <div class="card" style="margin-top:12px">
+    <div class="chat-wrap">
+      <div class="chat" id="chat"></div>
+      <div class="chips" id="chips">
+        <button class="chip" data-action="ask" data-q="What should I service next?">What should I service next?</button>
+        <button class="chip" data-action="ask" data-q="Plan my pre-summer maintenance">Plan my pre-summer maintenance</button>
+        <button class="chip" data-action="ask" data-q="What do I ask the AC technician?">What do I ask the AC technician?</button>
+        <button class="chip" data-action="ask" data-q="I have hard water. What should I watch?">I have hard water — what should I watch?</button>
+        <button class="chip" data-action="ask" data-q="I have pets. What changes?">I have pets — what changes?</button>
+      </div>
+      <div class="composer">
+        <textarea id="chatInput" rows="1" placeholder="Ask about your home… e.g. what should I do before monsoon?"></textarea>
+        <button class="btn teal" data-action="send" id="sendBtn">Send</button>
+      </div>
+      <div class="tiny muted" id="aiMode">${aiModeLabel()}</div>
+    </div>
+  </div>
+  ${due.length ? `<div class="note" style="margin-top:14px">Right now: ${due.map(x=>esc(x.svc.name)).join(", ")}. Ask “why now?” for any of them.</div>` : ""}`;
+}
+
+function viewHome(){
+  if(!state.profile) return viewOnboarding();
+  const p = state.profile;
+  return `
+  <h1 style="margin-bottom:4px">My home</h1>
+  <p class="muted" style="max-width:62ch">The more GharLoop knows, the better the timing. Everything is stored in this browser.</p>
+  <div class="grid cols" style="margin-top:14px">
+    <section class="card">
+      <h2>Home profile</h2>
+      <div class="field"><label>Name (optional)</label><input type="text" id="pName" value="${esc(p.name||"")}" placeholder="e.g. Priya" /></div>
+      <div class="row2">
+        <div class="field"><label>City</label><select id="pCity">${CITIES.map(c=>`<option ${p.city===c?"selected":""}>${c}</option>`).join("")}</select></div>
+        <div class="field"><label>Home type</label><select id="pType">${HOME_TYPES.map(h=>`<option ${p.homeType===h?"selected":""}>${h}</option>`).join("")}</select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Pets</label><select id="pPets"><option value="no" ${!p.pets?"selected":""}>No pets</option><option value="yes" ${p.pets?"selected":""}>Pets at home</option></select></div>
+        <div class="field"><label>Children</label><select id="pKids"><option value="no" ${!p.kids?"selected":""}>No children</option><option value="yes" ${p.kids?"selected":""}>Children at home</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Cooking at home</label><select id="pCooking">${["Daily","Often","Rarely"].map(o=>`<option ${p.cooking===o?"selected":""}>${o}</option>`).join("")}</select></div>
+        <div class="field"><label>Water</label><select id="pWater">${["Don't know","Soft","Hard"].map(o=>`<option ${p.water===o?"selected":""}>${o}</option>`).join("")}</select></div>
+      </div>
+      <button class="btn teal" data-action="saveProfile">Save profile</button>
+    </section>
+
+    <section class="card">
+      <h2>Service history</h2>
+      <p class="small muted">Update a date any time. Mark done when a job is completed.</p>
+      ${SERVICES.map(svc=>{
+        const e = state.services[svc.id]||{};
+        return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #f0f3f7">
+          <span style="font-size:17px">${svc.icon}</span>
+          <span class="small" style="flex:1">${esc(svc.name)}</span>
+          <input type="date" max="${iso(new Date())}" value="${e.lastDone||""}" data-action="lastdone" data-id="${svc.id}" />
+        </div>`;
+      }).join("")}
+    </section>
+
+    <section class="card">
+      <h2>Your data</h2>
+      <p class="small muted">Export a copy, import it on another device, or start over.</p>
+      <div class="actions">
+        <button class="btn smallbtn" data-action="export">Export JSON</button>
+        <button class="btn smallbtn ghost" data-action="import">Import JSON</button>
+        <button class="btn smallbtn ghost" data-action="demo">Load demo home</button>
+        <button class="btn smallbtn ghost" data-action="reset" style="color:var(--rose)">Reset</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" class="hide" />
+      <div class="note" style="margin-top:12px">No account, no server, no tracking. Closing the tab keeps your plan in this browser.</div>
+    </section>
+
+    <section class="card">
+      <h2>Assistant mode</h2>
+      <p class="small muted">The planner works offline. If you want cloud AI answers, add your own OpenAI key — it is stored only in this browser and sent only to OpenAI.</p>
+      <div class="field"><label>OpenAI API key (optional)</label><input type="password" id="apiKey" value="${esc(state.settings.apiKey||"")}" placeholder="sk-…" autocomplete="off" /></div>
+      <div class="actions">
+        <button class="btn smallbtn teal" data-action="saveKey">Save key</button>
+        <button class="btn smallbtn ghost" data-action="clearKey">Remove key</button>
+      </div>
+      <div class="tiny muted" style="margin-top:8px">${aiModeLabel()}</div>
+    </section>
+  </div>`;
+}
+
+/* ---------- onboarding ---------- */
+function viewOnboarding(){
+  if(!draft) draft = { name:"", city:"Bengaluru", homeType:"2BHK", pets:"no", kids:"no", cooking:"Often", water:"Don't know", last:{} };
+  if(onboardingStep===0){
+    return `
+    <section class="card" style="max-width:720px;margin:10px auto 0">
+      <div class="pill later" style="margin-bottom:10px">2-minute setup</div>
+      <h1>Let's give your home a memory.</h1>
+      <p class="muted">Tell GharLoop a little about your home. It will work out what's due, why it matters, and when to plan it — without booking anything.</p>
+      <div class="row2">
+        <div class="field"><label>Your name (optional)</label><input type="text" id="oName" value="${esc(draft.name)}" placeholder="e.g. Priya" /></div>
+        <div class="field"><label>City</label><select id="oCity">${CITIES.map(c=>`<option ${draft.city===c?"selected":""}>${c}</option>`).join("")}</select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Home type</label><select id="oType">${HOME_TYPES.map(h=>`<option ${draft.homeType===h?"selected":""}>${h}</option>`).join("")}</select></div>
+        <div class="field"><label>Cooking at home</label><select id="oCooking">${["Daily","Often","Rarely"].map(o=>`<option ${draft.cooking===o?"selected":""}>${o}</option>`).join("")}</select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Pets</label><select id="oPets"><option value="no" ${!draft.pets||draft.pets==="no"?"selected":""}>No pets</option><option value="yes" ${draft.pets==="yes"?"selected":""}>Pets at home</option></select></div>
+        <div class="field"><label>Children</label><select id="oKids"><option value="no" ${!draft.kids||draft.kids==="no"?"selected":""}>No children</option><option value="yes" ${draft.kids==="yes"?"selected":""}>Children at home</option></select></div>
+      </div>
+      <div class="field"><label>Water supply</label><select id="oWater">${["Don't know","Soft","Hard"].map(o=>`<option ${draft.water===o?"selected":""}>${o}</option>`).join("")}</select></div>
+      <div class="actions" style="margin-top:6px">
+        <button class="btn teal" data-action="obNext">Continue</button>
+        <button class="btn ghost" data-action="demo">Skip — load a demo home</button>
+      </div>
+    </section>`;
+  }
+  return `
+  <section class="card" style="max-width:760px;margin:10px auto 0">
+    <div class="pill later" style="margin-bottom:10px">Step 2 of 2</div>
+    <h1>When did you last get these done?</h1>
+    <p class="muted">Approximate is fine. Leave as “Not sure” if you don't remember — GharLoop will still help you start a rhythm.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:8px 0 14px">
+      ${CORE.map(id=>{
+        const svc = SERVICES.find(s=>s.id===id);
+        return `<div class="field" style="margin:0"><label>${svc.icon} ${esc(svc.name)}</label>
+          <select data-last="${id}">
+            ${lastOptions(draft.last[id])}
+          </select></div>`;
+      }).join("")}
+    </div>
+    <div class="actions">
+      <button class="btn teal" data-action="obFinish">Create my plan</button>
+      <button class="btn ghost" data-action="obBack">Back</button>
+    </div>
+    <div class="tiny muted" style="margin-top:10px">GharLoop never books, calls, or messages anyone. It only builds a plan you control.</div>
+  </section>`;
+}
+function lastOptions(current){
+  const opts = [["","Not sure"],["0","This month"],["3","3 months ago"],["6","6 months ago"],["9","9 months ago"],["12","About a year ago"],["24","Over a year ago"]];
+  return opts.map(([v,l])=>`<option value="${v}" ${String(current||"")===v?"selected":""}>${l}</option>`).join("");
+}
+
+/* ============================================================
+   CHAT
+   ============================================================ */
+function renderChat(){
+  const box = $("#chat");
+  if(!box) return;
+  if(!state.chat.length){
+    state.chat.push({ role:"bot", text:`${greeting()}, ${profileName()}. I'm your GharLoop assistant. Ask me what needs doing next, or how to prepare for a service. I can explain and plan — I won't book or contact anyone.`, src:"local" });
+  }
+  box.innerHTML = state.chat.map(m=>`<div class="msg ${m.role==="user"?"user":"bot"}">${esc(m.text)}${m.role!=="user"&&m.src?`<span class="src">${esc(m.src==="cloud"?"Cloud AI — your key":"Local planner — private, on-device")}</span>`:""}</div>`).join("");
+  box.scrollTop = box.scrollHeight;
+}
+function aiModeLabel(){
+  if(state.settings.apiKey) return "Mode: Cloud AI (your key) with local fallback.";
+  if(window.ai && window.ai.languageModel) return "Mode: on-device AI available, with local fallback.";
+  return "Mode: private local planner. Add a key in My home for cloud AI.";
+}
+function pushChat(role, text, src){
+  state.chat.push({ role, text, src });
+  if(state.chat.length>40) state.chat = state.chat.slice(-40);
+  saveState();
+  renderChat();
+}
+async function handleSend(){
+  const input = $("#chatInput");
+  if(!input || busy) return;
+  const q = input.value.trim();
+  if(!q) return;
+  input.value = "";
+  pushChat("user", q);
+  busy = true;
+  const send = $("#sendBtn"); if(send){ send.disabled = true; send.innerHTML = '<span class="spinner"></span>'; }
+  try{
+    const ans = await answer(q);
+    pushChat("bot", ans.text, ans.src);
+  }catch(e){
+    pushChat("bot", localAnswer(q).text + "\n\n(The cloud assistant was unavailable, so I used the local planner.)", "local");
+  }finally{
+    busy = false;
+    if(send){ send.disabled = false; send.textContent = "Send"; }
+  }
+}
+
+function contextText(){
+  const p = state.profile || {};
+  const all = trackedStatuses();
+  const tracked = byUrgency(all.filter(x=>state.services[x.svc.id] && state.services[x.svc.id].lastDone));
+  const lines = tracked.slice(0,6).map(x=>`- ${x.svc.name}: last done ${fmtDate(parseISO(state.services[x.svc.id].lastDone))}, due around ${fmtDate(x.st.due)}, status ${x.st.label}.`);
+  return `HOME PROFILE: ${p.homeType||"home"} in ${p.city||"India"}; pets=${p.pets?"yes":"no"}; children=${p.kids?"yes":"no"}; cooking=${p.cooking||"unknown"}; water=${p.water||"unknown"}.\nSERVICE STATUS:\n${lines.join("\n")||"- No services tracked yet."}`;
+}
+function localAnswer(q){
+  const t = (q||"").toLowerCase();
+  const p = state.profile || {};
+  const all = trackedStatuses();
+  const tracked = byUrgency(all.filter(x=>state.services[x.svc.id] && state.services[x.svc.id].lastDone));
+  const urgent = tracked.filter(x=>x.st.key!=="later");
+  const pick = (ids)=>SERVICES.filter(s=>ids.includes(s.id)).map(s=>all.find(x=>x.svc.id===s.id)).filter(Boolean);
+  const list = (rows)=>rows.map(x=>`• ${x.svc.name} — ${x.st.label.toLowerCase()}; ${x.st.reason}`).join("\n");
+  const anySvc = SERVICES.find(s=>t.includes(s.name.toLowerCase().split(" ")[0]));
+  const asksAboutWater = /hard water|tds|water quality/.test(t);
+  let text = "";
+  if(anySvc && !asksAboutWater){
+    const x = all.find(y=>y.svc.id===anySvc.id);
+    const kb = KB[anySvc.id];
+    text = `${anySvc.name}: ${kb.why}\n\nYour timing: ${x.st.reason}\n\nWhat to ask:\n${kb.questions.map(qq=>"• "+qq).join("\n")}\n\nHave ready: ${kb.ready.join(", ")}.`;
+  }else if(/summer|march|april|may|heat/.test(t)){
+    text = `Pre-summer plan for your ${p.homeType||"home"}:\n${list(pick(["ac","fridge","deepclean"]))}\n\nBook the AC before the first heatwave, not during it. A pre-summer service is usually quicker and avoids the peak queue.`;
+  }else if(/monsoon|june|july|rain|humidity/.test(t)){
+    text = `Pre-monsoon plan:\n${list(pick(["pest","deepclean","sofa"]))}\n\nPest control before the rains is far more effective than after an infestation. Check drainage and balcony corners too.`;
+  }else if(/winter|november|december|geyser|cold/.test(t)){
+    text = `Pre-winter plan:\n${list(pick(["geyser","ac","deepclean"]))}\n\nService the geyser before the first cold week; scale build-up is easier to clear before it hardens.`;
+  }else if(/festival|diwali|october|navratri/.test(t)){
+    text = `Festive-season plan:\n${list(pick(["deepclean","chimney","sofa"]))}\n\nBook deep cleaning 2–3 weeks before the festival so there is time for a re-visit if something is missed.`;
+  }else if(/hard water|tds|water quality/.test(t)){
+    text = `Water care${p.water==="Hard"?" (you told me your water is hard)":""}:\n${list(pick(["purifier","geyser","washing"]))}\n\nHard water shortens filter and geyser element life. Ask for TDS before and after purifier service, and plan filter changes closer to every 4–5 months.`;
+  }else if(/pet|dog|cat|allerg/.test(t)){
+    text = `With pets at home:\n${list(pick(["deepclean","sofa","ac"]))}\n\nAsk for pet-safe cleaning agents, and add a sofa/carpet clean before the festive season. AC filters clog faster with pet dander.`;
+  }else if(/ask|question|technician|prepare|brief/.test(t)){
+    const x = urgent[0] || tracked[0];
+    if(x){
+      const kb = KB[x.svc.id];
+      text = `For your next job (${x.svc.name}), ask:\n${kb.questions.map(qq=>"• "+qq).join("\n")}\n\nHave ready: ${kb.ready.join(", ")}.\n\nTypical time: ${kb.duration}.`;
+    }else{
+      text = "Add a last-service date first, and I'll prepare the exact questions for that job.";
+    }
+  }else if(/next|due|now|priority|what should|plan|service/.test(t)){
+    if(urgent.length){
+      text = `For your ${p.homeType||"home"} in ${p.city||"your city"}, these are the ones I'd plan next:\n${list(urgent.slice(0,3))}`;
+      if(p.pets==="yes") text += "\n\nWith pets, I'd also keep the sofa/carpet clean on the festive-season rhythm.";
+      if(p.water==="Hard") text += "\n\nWith hard water, keep the purifier closer to a 4–5 month rhythm.";
+    }else{
+      text = "Nothing is overdue right now. The next useful move is to add any missing last-service dates so the plan stays honest.";
+    }
+  }else if(/save|budget|cost|price|cheap|discount/.test(t)){
+    text = `I can't offer discounts or change pricing, but I can help you spend less over time:\n• Batch nearby jobs into one week to cut coordination time.\n• Service before failure — a blocked AC or a scaled geyser costs more later.\n• Keep a written scope so you don't pay for a re-visit.\n• Use your plan to avoid emergency call-outs, which are usually the most expensive.`;
+  }else{
+    text = urgent.length
+      ? `Here's the short version for your home:\n${list(urgent.slice(0,3))}\n\nAsk me about any one of them, or say “plan my summer” / “pre-monsoon”.`
+      : `Your tracked services are on track. Add a missing last-service date, or ask me about a specific job (AC, purifier, geyser, deep cleaning).`;
+  }
+  return { text: text + "\n\nI can plan and explain, but I won't book or contact anyone — that step stays with you.", src:"local" };
+}
+
+async function answer(q){
+  if(state.settings.apiKey){
+    try{ return await cloudAnswer(q); }catch(e){ /* fall through */ }
+  }
+  if(window.ai && window.ai.languageModel){
+    try{ return await onDeviceAnswer(q); }catch(e){ /* fall through */ }
+  }
+  return localAnswer(q);
+}
+
+async function cloudAnswer(q){
+  const sys = `You are GharLoop, a calm home-maintenance planner for an Indian household. Use the home profile and status below. You may explain, prioritise and prepare checklists. You must NOT book services, contact Urban Company or professionals, change prices, or claim to act on the user's account. Do not invent facts. Keep answers under 170 words, practical, and end with the single next action.`;
+  const body = {
+    model:"gpt-4o-mini",
+    temperature:0.3,
+    messages:[
+      { role:"system", content: sys + "\n\n" + contextText() },
+      { role:"user", content: q }
+    ]
+  };
+  const res = await fetch("https://api.openai.com/v1/chat/completions",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json", "Authorization":"Bearer " + state.settings.apiKey },
+    body: JSON.stringify(body)
+  });
+  if(!res.ok) throw new Error("OpenAI " + res.status);
+  const data = await res.json();
+  const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+  if(!text) throw new Error("empty");
+  return { text, src:"cloud" };
+}
+
+async function onDeviceAnswer(q){
+  const avail = await window.ai.languageModel.availability();
+  if(avail === "no") throw new Error("unavailable");
+  const session = await window.ai.languageModel.create({
+    systemPrompt: "You are GharLoop, a home-maintenance planner. Explain and plan only. Never book, contact, or act on the user's behalf. Be concise."
+  });
+  const text = await session.prompt(contextText() + "\n\nQuestion: " + q);
+  try{ session.destroy(); }catch(e){}
+  return { text, src:"local" };
+}
+
+/* ============================================================
+   BRIEF + ICS + SHARE
+   ============================================================ */
+function briefFor(id){
+  const svc = SERVICES.find(s=>s.id===id); if(!svc) return null;
+  const st = statusOf(svc); const kb = KB[id];
+  const last = state.services[id] && state.services[id].lastDone;
+  const lines = [
+    `GHARLOOP BRIEF — ${svc.name}`,
+    `Why now: ${kb.why}`,
+    `Your timing: ${st.reason}`,
+    ``,
+    `Checklist:`,
+    ...kb.checklist.map(x=>"• "+x),
+    ``,
+    `Ask before they start:`,
+    ...kb.questions.map(x=>"• "+x),
+    ``,
+    `Have ready: ${kb.ready.join(", ")}`,
+    `Typical time: ${kb.duration}`,
+    `After-care: ${kb.tip}`,
+    ``,
+    `Prepared by GharLoop. This is a plan, not a booking.`
+  ];
+  return { svc, st, kb, last, text: lines.join("\n") };
+}
+
+function openBrief(id){
+  const b = briefFor(id); if(!b) return;
+  const { svc, st, kb } = b;
+  $("#modal").innerHTML = `
+    <button class="x" data-action="close">×</button>
+    <span class="pill ${st.key==="later"?"later":st.key}" style="margin-bottom:10px">${esc(st.label)}</span>
+    <h2>${svc.icon} ${esc(svc.name)} brief</h2>
+    <p class="muted small" style="margin:0 0 12px">${esc(st.reason)}</p>
+    <div class="kv"><b>Why now</b><span>${esc(kb.why)}</span></div>
+    <b class="small">Checklist</b>
+    <ul class="clean">${kb.checklist.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <b class="small">Ask before they start</b>
+    <ul class="clean">${kb.questions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <div class="kv"><b>Have ready</b><span>${esc(kb.ready.join(", "))}</span></div>
+    <div class="kv"><b>Typical time</b><span>${esc(kb.duration)}</span></div>
+    <div class="note" style="margin:10px 0 14px"><b>After-care:</b> ${esc(kb.tip)}</div>
+    <div class="actions">
+      <button class="btn teal" data-action="copyBrief" data-id="${id}">Copy brief</button>
+      <button class="btn" data-action="ics" data-id="${id}">Add to calendar</button>
+      <button class="btn ghost" data-action="shareBrief" data-id="${id}">Share</button>
+    </div>
+    <div class="tiny muted" style="margin-top:12px">GharLoop does not book or contact anyone. Use this brief with whichever provider you choose.</div>`;
+  $("#modalBack").classList.add("open");
+}
+function closeModal(){ $("#modalBack").classList.remove("open"); }
+
+async function copyBrief(id){
+  const b = briefFor(id); if(!b) return;
+  try{
+    await navigator.clipboard.writeText(b.text);
+    toast("Brief copied.");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = b.text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); toast("Brief copied."); }catch(_){ toast("Select and copy the brief text."); }
+    ta.remove();
+  }
+}
+async function shareBrief(id){
+  const b = briefFor(id); if(!b) return;
+  if(navigator.share){
+    try{ await navigator.share({ title:"GharLoop brief — "+b.svc.name, text:b.text }); return; }catch(e){}
+  }
+  try{ await navigator.clipboard.writeText(b.text); toast("Share not available — brief copied instead."); }
+  catch(e){ toast("Copy the brief from the panel."); }
+}
+
+function icsFor(id){
+  const b = briefFor(id); if(!b) return null;
+  const st = b.st;
+  let date = st.due ? new Date(st.due.getTime()) : new Date();
+  if(daysUntil(date) < 0) date = new Date();
+  const ymd = `${date.getFullYear()}${String(date.getMonth()+1).padStart(2,"0")}${String(date.getDate()).padStart(2,"0")}`;
+  const end = new Date(date.getTime() + 60*60*1000);
+  const ymdEnd = `${end.getFullYear()}${String(end.getMonth()+1).padStart(2,"0")}${String(end.getDate()).padStart(2,"0")}`;
+  const uid = "gharloop-"+id+"-"+ymd+"@local";
+  const desc = b.text.replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");
+  return [
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//GharLoop//Home Plan//EN","CALSCALE:GREGORIAN",
+    "BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+ymd+"T090000Z","DTSTART;VALUE=DATE:"+ymd,"DTEND;VALUE=DATE:"+ymdEnd,
+    "SUMMARY:"+("Plan: "+b.svc.name+" (GharLoop)").replace(/,/g,"\\,"),
+    "DESCRIPTION:"+desc,
+    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:"+("Tomorrow: "+b.svc.name).replace(/,/g,"\\,"),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR"
+  ].join("\r\n");
+}
+function downloadICS(id){
+  const ics = icsFor(id); if(!ics) return;
+  const blob = new Blob([ics], { type:"text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "gharloop-"+id+".ics";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  toast("Calendar reminder downloaded.");
+}
+
+/* ============================================================
+   DATA ACTIONS
+   ============================================================ */
+function setLastDone(id, value){
+  if(!state.services[id]) state.services[id] = {};
+  state.services[id].lastDone = value || "";
+  saveState(); render();
+}
+function markDone(id){
+  setLastDone(id, iso(new Date()));
+  const svc = SERVICES.find(s=>s.id===id);
+  const st = statusOf(svc);
+  toast(`${svc.name} marked done. Next window: ${fmtDate(st.due)}.`);
+}
+function demoHome(){
+  state.profile = { name:"Demo home", city:"Bengaluru", homeType:"2BHK", pets:"yes", kids:"no", cooking:"Daily", water:"Hard" };
+  state.services = {};
+  const plan = { ac:8, deepclean:5, purifier:7, geyser:11, chimney:4, pest:7, washing:14, fridge:10, sofa:13, regularclean:1 };
+  Object.keys(plan).forEach(id=>{ state.services[id] = { lastDone: monthsAgoISO(plan[id]) }; });
+  state.chat = [];
+  saveState(); onboardingStep = 0; activeTab = "today"; render();
+  toast("Demo home loaded — explore the plan and assistant.");
+}
+function exportData(){
+  const blob = new Blob([JSON.stringify(state,null,2)], { type:"application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "gharloop-data.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+  toast("Data exported.");
+}
+function resetAll(){
+  if(!confirm("Reset GharLoop and remove all data from this browser?")) return;
+  state = freshState(); draft = null; onboardingStep = 0; activeTab = "today";
+  saveState(); render(); toast("Reset complete.");
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+function openAbout(){
+  $("#modal").innerHTML = `
+    <button class="x" data-action="close">×</button>
+    <h2>How GharLoop works</h2>
+    <p class="muted small">A customer-side memory layer for home services.</p>
+    <div class="kv"><b>The problem</b><span>After a completed service, the next need goes quiet. Customers don't reject the platform — they stop thinking about it until something breaks, then call whoever is closest or cheapest.</span></div>
+    <div class="kv"><b>What the discovery found</b><span>In a 20-person customer survey, 56% of decided respondents had booked again within 90 days (95% CI 32–81%). Of the 11 non-returners, 10 (91%) said a local provider or another platform is their first call, and 8 (73%) simply had no further need at the time. Dissatisfaction was not the main story.</span></div>
+    <div class="kv"><b>Why reviews mislead</b><span>Across 150 public App Store reviews, none mentioned the two biggest survey drivers. Complaint volume clustered on service execution (30), scheduling breadth (18) and price (11). Public posts over-represent loud failures and cannot see silent non-returners, so they were used only as a cross-check — never to size the opportunity or estimate the repeat rate.</span></div>
+    <div class="kv"><b>What it does</b><span>Turns a few last-service dates into a rolling plan: what's due, why it matters, what to ask, and when to schedule. It keeps the next job in view without discounts, memberships, or price changes.</span></div>
+    <div class="kv"><b>What it won't do</b><span>It does not book services, contact Urban Company or professionals, or act on your account. It does not scrape Urban Company. It works only from what you enter and public maintenance guidance.</span></div>
+    <div class="kv"><b>Privacy</b><span>Everything is stored in your browser's local storage. The optional cloud assistant uses your own OpenAI key and sends only the profile context and your question to OpenAI.</span></div>
+    <div class="kv"><b>Why it can move the metric</b><span>The 90-day repeat rate is driven less by dissatisfaction than by the absence of a trigger. A visible, personalised next job creates that trigger and gives the customer a reason to act within the window — without changing what professionals earn or what services cost.</span></div>
+    <div class="actions" style="margin-top:6px"><button class="btn teal" data-action="close">Got it</button><button class="btn ghost" data-action="demo">Try the demo home</button></div>`;
+  $("#modalBack").classList.add("open");
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+document.addEventListener("click", (e)=>{
+  const tabBtn = e.target.closest("#tabs button");
+  if(tabBtn){ activeTab = tabBtn.dataset.tab; render(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  const el = e.target.closest("[data-action]");
+  if(!el) return;
+  const action = el.dataset.action;
+  const id = el.dataset.id;
+
+  if(action==="tab"){ activeTab = el.dataset.tab; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+  else if(action==="brief"){ openBrief(id); }
+  else if(action==="close"){ closeModal(); }
+  else if(action==="ics"){ downloadICS(id); }
+  else if(action==="copyBrief"){ copyBrief(id); }
+  else if(action==="shareBrief"){ shareBrief(id); }
+  else if(action==="done"){ markDone(id); }
+  else if(action==="focusService"){ activeTab="home"; render(); setTimeout(()=>{ const inp = document.querySelector('[data-action="lastdone"][data-id="'+id+'"]'); if(inp){ inp.focus(); inp.scrollIntoView({block:"center",behavior:"smooth"}); } },30); }
+  else if(action==="ask"){ const inp = $("#chatInput"); if(inp){ inp.value = el.dataset.q; handleSend(); } }
+  else if(action==="send"){ handleSend(); }
+  else if(action==="about"){ openAbout(); }
+  else if(action==="demo"){ closeModal(); demoHome(); }
+  else if(action==="export"){ exportData(); }
+  else if(action==="import"){ const f = $("#importFile"); if(f) f.click(); }
+  else if(action==="reset"){ resetAll(); }
+  else if(action==="obNext"){ readOnboardingStep1(); onboardingStep = 1; render(); }
+  else if(action==="obBack"){ onboardingStep = 0; render(); }
+  else if(action==="obFinish"){ finishOnboarding(); }
+  else if(action==="saveProfile"){ saveProfileForm(); }
+  else if(action==="saveKey"){ const k = $("#apiKey"); state.settings.apiKey = k?k.value.trim():""; saveState(); toast(state.settings.apiKey?"Cloud AI enabled.":"Key removed."); render(); }
+  else if(action==="clearKey"){ state.settings.apiKey=""; saveState(); toast("Key removed."); render(); }
+});
+
+document.addEventListener("change", (e)=>{
+  const el = e.target.closest("[data-action='lastdone']");
+  if(el){ setLastDone(el.dataset.id, el.value); return; }
+  const sel = e.target.closest("[data-last]");
+  if(sel){ if(!draft) draft = {}; if(!draft.last) draft.last = {}; draft.last[sel.dataset.last] = sel.value; }
+});
+document.addEventListener("input", (e)=>{
+  if(e.target && e.target.id==="chatInput"){
+    e.target.style.height = "auto";
+    e.target.style.height = Math.min(120, e.target.scrollHeight) + "px";
+  }
+});
+document.addEventListener("keydown", (e)=>{
+  if(e.target && e.target.id==="chatInput" && e.key==="Enter" && !e.shiftKey){ e.preventDefault(); handleSend(); }
+  if(e.key==="Escape") closeModal();
+});
+document.addEventListener("change", (e)=>{
+  if(e.target && e.target.id==="importFile"){
+    const file = e.target.files && e.target.files[0]; if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      try{
+        const parsed = JSON.parse(reader.result);
+        if(!parsed || typeof parsed!=="object") throw new Error("bad");
+        state = Object.assign(freshState(), parsed);
+        state.services = parsed.services||{};
+        state.settings = Object.assign({apiKey:""}, parsed.settings||{});
+        state.chat = Array.isArray(parsed.chat)?parsed.chat:[];
+        saveState(); render(); toast("Data imported.");
+      }catch(err){ toast("That file could not be read."); }
+    };
+    reader.readAsText(file);
+  }
+});
+$("#modalBack").addEventListener("click", (e)=>{ if(e.target.id==="modalBack") closeModal(); });
+
+function readOnboardingStep1(){
+  if(!draft) draft = {};
+  draft.name = ($("#oName")||{}).value || "";
+  draft.city = ($("#oCity")||{}).value || "Bengaluru";
+  draft.homeType = ($("#oType")||{}).value || "2BHK";
+  draft.cooking = ($("#oCooking")||{}).value || "Often";
+  draft.pets = ($("#oPets")||{}).value || "no";
+  draft.kids = ($("#oKids")||{}).value || "no";
+  draft.water = ($("#oWater")||{}).value || "Don't know";
+}
+function finishOnboarding(){
+  /* Draft already holds step-1 values; re-reading them here would wipe the
+     name because the step-1 fields are not in the DOM on step 2. */
+  if(!draft) draft = {};
+  if(!draft.last) draft.last = {};
+  state.profile = {
+    name: draft.name || "", city: draft.city, homeType: draft.homeType,
+    pets: draft.pets==="yes", kids: draft.kids==="yes",
+    cooking: draft.cooking, water: draft.water
+  };
+  state.services = {};
+  Object.keys(draft.last || {}).forEach(id=>{
+    const v = draft.last[id];
+    if(v==="") return;
+    const n = Number(v);
+    state.services[id] = { lastDone: n===0 ? iso(new Date()) : monthsAgoISO(n) };
+  });
+  saveState(); onboardingStep = 0; draft = null; activeTab = "today"; render();
+  toast("Your home plan is ready.");
+}
+function saveProfileForm(){
+  if(!state.profile) state.profile = {};
+  state.profile.name = ($("#pName")||{}).value || "";
+  state.profile.city = ($("#pCity")||{}).value || "Bengaluru";
+  state.profile.homeType = ($("#pType")||{}).value || "2BHK";
+  state.profile.pets = (($("#pPets")||{}).value==="yes");
+  state.profile.kids = (($("#pKids")||{}).value==="yes");
+  state.profile.cooking = ($("#pCooking")||{}).value || "Often";
+  state.profile.water = ($("#pWater")||{}).value || "Don't know";
+  saveState(); render(); toast("Profile saved.");
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+loadState();
+render();
+</script>
+</body>
+</html>
