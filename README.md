@@ -1,7 +1,8 @@
-# GharLoop â€” the 90-day trigger for home services
+# GharLoop — the 90-day trigger for home services
 
 **Live MVP:** https://kavitamotiwal.github.io/gharloop/
 **Repo:** https://github.com/kavitamotiwal/gharloop
+**User journey:** [USER_JOURNEY.md](USER_JOURNEY.md)
 
 A customer-side, single-file web app built from the discovery finding: Urban Company
 customers do not mainly churn because they are unhappy. The next need simply goes
@@ -31,22 +32,22 @@ price changes, booking, messaging, account access, or scraping.
 ## Try it like a mentor (about 3 minutes)
 
 1. Open https://c8sq8c.csb.app/
-2. Click **Skip â€” load a demo home** (or complete the two-step onboarding with your
+2. Click **Skip — load a demo home** (or complete the two-step onboarding with your
    own dates).
 3. On **Today**, open **Brief** on the top job. Read the checklist and questions.
-4. Click **Add to calendar** â€” an `.ics` reminder downloads.
+4. Click **Add to calendar** — an `.ics` reminder downloads.
 5. Click **Assistant**, ask *"What should I service next?"* then *"I have hard water.
    What should I watch?"*
 6. Go back to **Plan** and confirm the groupings; use **Mark done** on a job and see
    the next window move.
-7. Reload the page â€” the plan persists.
+7. Reload the page — the plan persists.
 
 ## Evidence behind the design
 
 From the discovery engine (survey + public reviews):
 
 - 20 eligible survey respondents; 56% of decided respondents booked again within
-  90 days (95% CI 32â€“81%).
+  90 days (95% CI 32–81%).
 - 10 of 11 non-returners (91%) named a local provider or another platform as their
   first call; 8 (73%) had no further need at the time.
 - 150 public App Store reviews contained **zero** mentions of those two drivers;
@@ -64,7 +65,7 @@ From the discovery engine (survey + public reviews):
 
 ## Files and deployment
 
-- `index.html` â€” the entire app (HTML, CSS, JS). No build step, no dependencies.
+- `index.html` — the entire app (HTML, CSS, JS). No build step, no dependencies.
 - Hosted with **GitHub Pages** from the `main` branch root:
   https://kavitamotiwal.github.io/gharloop/
 - To update: edit `index.html`, commit to `main`, and Pages republishes automatically.
