@@ -1,6 +1,7 @@
 # GharLoop â€” the 90-day trigger for home services
 
-**Live MVP:** https://c8sq8c.csb.app/
+**Live MVP:** https://kavitamotiwal.github.io/gharloop/
+**Repo:** https://github.com/kavitamotiwal/gharloop
 
 A customer-side, single-file web app built from the discovery finding: Urban Company
 customers do not mainly churn because they are unhappy. The next need simply goes
