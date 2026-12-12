@@ -43,7 +43,7 @@ price changes, booking, messaging, account access, or scraping.
 
 ## Evidence behind the design
 
-From the discovery engine in `..\urbancompany-discovery\`:
+From the discovery engine (survey + public reviews):
 
 - 20 eligible survey respondents; 56% of decided respondents booked again within
   90 days (95% CI 32â€“81%).
@@ -65,11 +65,8 @@ From the discovery engine in `..\urbancompany-discovery\`:
 ## Files and deployment
 
 - `index.html` â€” the entire app (HTML, CSS, JS). No build step, no dependencies.
-- `deploy3.py` â€” publishes `index.html` as a static CodeSandbox and prints the URL.
-  Re-run it after edits; it returns a new `https://<id>.csb.app/` URL. The static
-  template needs `sandbox.config.json` with `{"template":"static"}`.
-- `app.check.js` â€” extracted script used for `node --check` syntax validation.
-
-Hosting note: the CodeSandbox URL is public HTTPS and does not depend on this
-machine. If a longer-lived branded domain is preferred, the same folder can be
-dropped on Netlify/Vercel/GitHub Pages with no changes.
+- Hosted with **GitHub Pages** from the `main` branch root:
+  https://kavitamotiwal.github.io/gharloop/
+- To update: edit `index.html`, commit to `main`, and Pages republishes automatically.
+- Local preview: open `index.html` in any browser (no server needed).
+- The app is path-agnostic, so it also works from any static host or subfolder.
